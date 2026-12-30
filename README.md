@@ -1,54 +1,60 @@
-# FlashShot
+# <img src="docs/media/icon.png" alt="" width="32" height="32"> FlashShot
 
-Portable native screenshot utility for **Windows 11 x64**. This is an unsigned 0.1.0 preview. Launch `FlashShot.exe` once. Look for the purple lightning bolt in the notification area, possibly under the overflow arrow. No installer, login or background service is needed.
+**Capture a region once. Show what changed in one image.** FlashShot is a portable Windows 11 screenshot tool written in Rust. Copy a quick crop, mark up a bug, or capture the same spot twice for a labeled before-and-after comparison.
 
-## Try it
+**[Download FlashShot.exe](https://github.com/dev-tools-In/FlashShot/releases/latest/download/FlashShot.exe)** · [Release notes, ZIP and checksums](https://github.com/dev-tools-In/FlashShot/releases/latest) · [MIT license](LICENSE)
 
-| Default shortcut | What happens |
-|---|---|
-| Ctrl + Alt + S | Freeze the screen under the pointer. Drag and release to copy an image. Hold Shift when releasing to edit instead. |
-| Ctrl + Alt + A | Drag to select a region and open the editing toolbar. |
-| Ctrl + Alt + B | Recapture the same area as a pending Before image. Check your masks, then choose Review. |
-| Esc or right click during capture | Cancel without exporting the current capture. A pending Before remains available. |
+[![Windows build and tests](https://github.com/dev-tools-In/FlashShot/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/dev-tools-In/FlashShot/actions/workflows/windows.yml)
 
-Click the tray icon for Quick copy. Right-click it for capture commands, Discard pair, alternate shortcut sets or Quit. If a shortcut is marked busy, cycle to another set. The three key sets use Ctrl + Alt with **S / A / B**, **Q / E / W**, or **7 / 8 / 9**. Only the selected preset is persisted, in `%LOCALAPPDATA%\FlashShot\keys.txt`. FlashShot does not change Print Screen, Win + Shift + S or Windows startup settings.
+![FlashShot demo showing selection, an opaque cover over an email, an arrow pointing at a clipped button, and a comparison with the fix](docs/media/flashshot.gif)
 
-### Annotate a screenshot
+*15-second scripted walkthrough using FlashShot’s Windows renderer and a sample checkout. [View the finished PNG](docs/media/comparison.png).*
 
-Use the toolbar or press **A** for an arrow, **X** for a box, or **R** for an opaque cover. Drag inside your crop. **Z** undoes the last mark. Press **Enter** or **C** to copy, or **S** to save a PNG. Paste with Ctrl + V in the destination app.
+## Take your first screenshot
 
-### Create a comparison
+1. Download and run `FlashShot.exe` on **Windows 11 x64**. This build is unsigned. It needs no installer or account.
+2. Look for the lightning bolt in the notification area. It may be under the overflow arrow.
+3. Press **Ctrl + Alt + S**, drag around a region and release. Paste with **Ctrl + V**.
 
-1. Open Mark up, select the affected area, then add any covers and annotations. Press **B** or choose **Before**. This keeps one flattened crop in memory and replaces any earlier pending image.
-2. Change the content while keeping the window in position. Press **Ctrl + Alt + B**. Check the suggested covers and adjust them with Undo and Cover if the content moved.
-3. Choose **Review** or press **V**. The first Copy or Save action on the second crop also opens this review. Use **L** to change layout or **V** to edit the second crop again.
-4. Press **Enter** to copy the labeled comparison or **S** to save it. To retake only the second capture, cancel and use Capture after again.
+**Capturing private details?** Start with **Ctrl + Alt + A** so you can cover them before copying. Quick copy sends the unedited crop straight to the Windows clipboard.
 
-**Privacy.** Quick copy sends the unedited crop directly to the Windows clipboard. Use Mark up from the start if the image contains private information. Always check both crops. Covers are burned into exported pixels. The system clipboard, its history and third-party tools can retain copies. FlashShot has no upload feature or local screenshot history. A pending comparison expires after about ten minutes and is cleared on session lock, display change, discard or exit.
+| Shortcut | Action |
+| --- | --- |
+| **Ctrl + Alt + S** | Quick copy. Hold **Shift** as you release to edit first. |
+| **Ctrl + Alt + A** | Select a region and open the markup toolbar. |
+| **Ctrl + Alt + B** | Capture the same region again after choosing **Before**. |
+| **Esc** or right-click in the overlay | Cancel. A pending Before stays available for another attempt. |
 
-## Preview scope
+Click the tray icon for Quick copy. Right-click for commands, **Discard pair**, **Switch keys** or **Quit**. If a shortcut is busy, switch the three keys from **S / A / B** to **Q / E / W** or **7 / 8 / 9**. All sets use **Ctrl + Alt**.
 
-- Selection is confined to one display at a time. Use SDR. Protected video and secure desktops can appear blank or be unavailable.
-- The current renderer is GDI, including the double-buffered overlay. PNG encoding runs synchronously on explicit save. Big images can pause the editor. Single frames and finished comparison images are limited to 40 million pixels and 32,768 pixels per side.
-- OCR, recording, scrolling capture, direct text entry and pinning are future work. See [the original design](PLAN.md) for proposed targets.
-- This build has no code-signing certificate. There is no automatic updater. Quit via the tray before replacing the executable.
+## Show a fix in one image
 
-## Build and test
+| Mark up the problem | Review the fix |
+| --- | --- |
+| [![An arrow points to a clipped checkout button and a cover hides the email](docs/media/markup.png)](docs/media/markup.png) | [![The comparison toolbar below a labeled pair of checkout panels](docs/media/review.png)](docs/media/review.png) |
 
-Use Rust stable for x64 MSVC, Visual Studio C++ Build Tools and a Windows SDK with the resource compiler. Run these commands from the repository root in PowerShell.
+1. **Select the problem.** Press **Ctrl + Alt + A** and drag. Choose **R** for an opaque cover, **A** for an arrow or **X** for a box. Drag to draw. **Z** undoes the last mark.
+2. **Keep the first image.** Choose **Before** or press **B**. FlashShot keeps one flattened crop in memory. For a single screenshot, press **Enter** to copy or **S** to save a PNG here.
+3. **Capture the fix.** Keep the window in place, make the change and press **Ctrl + Alt + B**. Check the suggested covers. If the content moved, undo and redraw them.
+4. **Review and share.** Choose **Review pair** or press **V**. Press **L** to switch between stacked and side-by-side layouts, or **V** to edit the second image. Press **Enter** or **C** to copy the pair, or **S** to save a PNG.
+
+## Privacy and limits
+
+- FlashShot has no upload feature or screenshot history. It saves a PNG only when you ask. Its only saved preference is the shortcut set in `%LOCALAPPDATA%\FlashShot\keys.txt`.
+- Covers replace pixels in exported images. Check both images before sharing. Windows clipboard history and other apps may retain anything you copy.
+- A pending Before expires after about ten minutes. Locking the session, changing display configuration, discarding the pair or quitting clears it.
+- Select within one display at a time. Use SDR. Protected video and secure desktops may appear blank or be unavailable. Images, including comparisons, are limited to 40 million pixels and 32,768 pixels per side. Saving large PNGs can briefly pause the editor.
+- FlashShot leaves Windows startup, Print Screen and Win + Shift + S unchanged. To update, quit from the tray and replace the executable.
+
+## Build from source
+
+Install Rust stable for x64 MSVC, Visual Studio C++ Build Tools and the Windows SDK with the resource compiler. Run these commands in PowerShell from the repository root.
 
 ```powershell
 cargo +stable-x86_64-pc-windows-msvc test --locked
 cargo +stable-x86_64-pc-windows-msvc build --release --locked
 ```
 
-The executable is in `target\release\flashshot.exe` unless you set CARGO_TARGET_DIR. The MSVC build embeds the icon, version information and C runtime. Source layout follows the workflow. `lib.rs` handles pixels and encoding, `editor.rs` handles gestures, `win.rs` handles GDI and the clipboard, `view.rs` draws the UI and comparison, and `tray.rs` manages shortcuts.
+The default output is `target\release\flashshot.exe`.
 
-The tests use synthetic colors and an offscreen HWND. They do not capture your desktop or overwrite the clipboard. To measure an idle launch, quit any running FlashShot, then run `.\check-idle.ps1 -Exe .\target\release\flashshot.exe`. The script checks its own process ID, waits 60 seconds and asks only that process to quit. Leave it idle during the measurement.
-
-### Manual release checks
-
-- Test CF_DIB paste in Paint, a browser issue editor and chat. Confirm cancel leaves existing clipboard content intact.
-- Test selections across displays at different scales, including a monitor left of primary. Cancel a selection, change scaling, and repeat.
-- Validate the live Save dialog, file overwrite prompt and a covered PNG in a separate viewer.
-- Measure warm capture and paste-ready times on physical displays before making speed claims.
+[Contributing and testing](CONTRIBUTING.md) · [Report a bug](https://github.com/dev-tools-In/FlashShot/issues/new/choose) · [Report a security issue privately](SECURITY.md)
