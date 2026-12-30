@@ -63,6 +63,17 @@ pub struct Tray {
     pub taskbar: u32,
 }
 impl Tray {
+    #[cfg(test)]
+    pub fn offline(hwnd: HWND) -> Self {
+        Self {
+            hwnd,
+            icons: [null_mut(); 2],
+            pending: false,
+            preset: 0,
+            registered: [false; 3],
+            taskbar: 0,
+        }
+    }
     pub unsafe fn new(hwnd: HWND) -> Self {
         let preset = settings()
             .and_then(|p| std::fs::read_to_string(p).ok())
@@ -97,13 +108,12 @@ impl Tray {
     pub unsafe fn cycle(&mut self) {
         self.preset = (self.preset + 1) % KEYS.len();
         self.bind();
-        if let Some(path) = settings() {
-            if path
+        if let Some(path) = settings()
+            && path
                 .parent()
                 .is_some_and(|p| std::fs::create_dir_all(p).is_ok())
-            {
-                let _ = std::fs::write(path, self.preset.to_string());
-            }
+        {
+            let _ = std::fs::write(path, self.preset.to_string());
         }
         self.welcome();
     }
@@ -125,6 +135,9 @@ impl Tray {
         self.refresh(NIM_MODIFY, s);
     }
     pub unsafe fn refresh(&self, mode: u32, s: &str) {
+        if self.icons[0].is_null() {
+            return;
+        }
         let mut data = NOTIFYICONDATAW {
             cbSize: size_of::<NOTIFYICONDATAW>() as u32,
             hWnd: self.hwnd,

@@ -508,3 +508,6 @@ unsafe fn run() {
     DestroyWindow(hwnd);
     CloseHandle(mutex);
 }
+
+#[cfg(test)]
+mod smoke;
