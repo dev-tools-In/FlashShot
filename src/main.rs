@@ -469,7 +469,9 @@ unsafe fn run() {
     };
     RegisterClassW(&wc);
     let hwnd = CreateWindowExW(
-        WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
+        // Let the active overlay receive focus through the Windows task switcher.
+        // The idle window stays hidden and has no taskbar entry.
+        WS_EX_APPWINDOW | WS_EX_TOPMOST,
         class.as_ptr(),
         wide("FlashShot").as_ptr(),
         WS_POPUP,
