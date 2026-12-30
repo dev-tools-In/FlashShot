@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security or privacy issue
+    url: https://github.com/dev-tools-In/FlashShot/security/advisories/new
+    about: Report sensitive issues privately. Please use fictional data in examples.

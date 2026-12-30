@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a change to how you capture or share screenshots.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe your current workflow and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you like FlashShot to help?
+      description: A short example with fictional content is useful.
+    validations:
+      required: true
