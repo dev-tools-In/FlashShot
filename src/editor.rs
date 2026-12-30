@@ -27,13 +27,33 @@ impl Editor {
         }
     }
     pub fn preview(&self) -> Option<Rect> {
-        self.region
-            .or_else(|| selection(self.start?, self.mouse, self.frame.w, self.frame.h))
+        if self.region.is_some() {
+            return self.region;
+        }
+        let (w, h) = (self.frame.w, self.frame.h);
+        let edge = |(x, y): Point| {
+            (
+                if x == w - 1 { w } else { x },
+                if y == h - 1 { h } else { y },
+            )
+        };
+        selection(edge(self.start?), edge(self.mouse), w, h)
     }
     fn current_mark(&self) -> Option<Mark> {
         let r = self.region?;
-        let a = r.local(self.start?);
-        let b = r.local(self.mouse);
+        let within = |p| {
+            let (x, y) = r.local(p);
+            if self.tool == Tool::Cover {
+                (
+                    if x == r.w - 1 { r.w } else { x },
+                    if y == r.h - 1 { r.h } else { y },
+                )
+            } else {
+                (x, y)
+            }
+        };
+        let a = within(self.start?);
+        let b = within(self.mouse);
         (a != b).then_some(Mark(self.tool, a, b))
     }
     pub fn up(&mut self, p: Point, shift: bool) -> bool {
@@ -96,5 +116,18 @@ mod tests {
         assert_eq!(out.pixels[0], 0xff00);
         e.undo();
         assert_eq!(e.output().unwrap().pixels[48], 0xff00);
+    }
+    #[test]
+    fn physical_edges_include_the_final_row_and_column() {
+        for (a, b) in [((0, 0), (19, 15)), ((19, 15), (0, 0))] {
+            let mut e = editor();
+            e.down(a);
+            assert!(e.up(b, false));
+            let im = e.output().unwrap();
+            assert_eq!((im.w, im.h), (20, 16));
+        }
+        let mut e = editor();
+        e.down((19, 15));
+        assert!(!e.up((19, 15), false));
     }
 }
