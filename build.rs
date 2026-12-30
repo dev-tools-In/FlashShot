@@ -26,7 +26,7 @@ fn main() {
     ] {
         icon.extend(v.to_le_bytes());
     }
-    for row in brand::pixels(false).chunks_exact(32).rev() {
+    for row in brand::pixels(false).as_chunks::<32>().0.iter().rev() {
         for px in row {
             icon.extend(px.to_le_bytes());
         }
