@@ -5,7 +5,7 @@ use windows_sys::Win32::{
     Foundation::*,
     Graphics::Gdi::*,
     System::{DataExchange::*, Memory::*},
-    UI::{HiDpi::*, WindowsAndMessaging::*},
+    UI::HiDpi::*,
 };
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
