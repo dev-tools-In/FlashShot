@@ -20,30 +20,7 @@ fn set(dst: &mut [u16], s: &str) {
     }
 }
 unsafe fn icon(pending: bool) -> HICON {
-    let mut pixels = [0u32; 1024];
-    for y in 0..32 {
-        for x in 0..32 {
-            let dx = (x as f32 - 15.5).abs();
-            let dy = (y as f32 - 15.5).abs();
-            if (dx - 9.).max(0.).powi(2) + (dy - 9.).max(0.).powi(2) > 46. {
-                continue;
-            }
-            let fx = x as i32;
-            let fy = y as i32;
-            let bolt = if fy <= 17 {
-                fx >= 19 - fy * 2 / 3 && fx <= 22 - fy / 4
-            } else {
-                fx >= 18 - fy / 5 && fx <= 34 - fy * 4 / 5
-            };
-            pixels[y * 32 + x] = if pending && x > 20 && y > 20 {
-                0xffffac37
-            } else if (4..=28).contains(&fy) && bolt {
-                0xffddff80
-            } else {
-                0xff394dd1
-            };
-        }
-    }
+    let pixels = crate::brand::pixels(pending);
     CreateIcon(
         null_mut(),
         32,
