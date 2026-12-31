@@ -39,3 +39,12 @@ Check the relevant paths on Windows when changing capture or export behavior.
 - Try a display left of the primary monitor and different scaling factors. Change scaling between captures.
 - Save a covered PNG, check the overwrite prompt and inspect the exported pixels in another viewer.
 - Compare two captures with the subject in different positions. Check covers, both layouts, editing, cancel and retake.
+
+## Make a release
+
+The workflow builds and tests the app. A maintainer publishes it by hand.
+
+1. Raise `version` in `Cargo.toml`, run `cargo build` to update `Cargo.lock`, and merge to `main`.
+2. Push a `vX.Y.Z` tag and wait for the Windows workflow to pass.
+3. Download the `FlashShot-windows-x64` artifact from that run. It is kept for 14 days.
+4. Create the GitHub release with `FlashShot.exe`, a `FlashShot-vX.Y.Z-windows-x64.zip` and `SHA256SUMS.txt`. The artifact's checksum file covers only the executable, so add a line for the ZIP.
